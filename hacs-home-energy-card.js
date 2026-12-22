@@ -1626,12 +1626,12 @@ class HacsHomeEnergyCard extends LitElement {
     /* Responsive: the card is a container, so every breakpoint reads the card width, not the viewport. */
     @container (max-width: 960px) {
       .pill { gap: 9px; padding: 9px 10px; }
-      .pill ha-icon { width: 19px; height: 19px; }
+      .pill ha-icon { width: 19px; height: 19px; --mdc-icon-size: 19px; }
     }
 
     @container (max-width: 760px) {
       .pill { gap: 8px; padding: 8px 10px; }
-      .pill ha-icon { width: 18px; height: 18px; }
+      .pill ha-icon { width: 18px; height: 18px; --mdc-icon-size: 18px; }
       .pill-status { display: none; }
       .pill-progress { margin-top: 5px; }
       .statusbar { grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr)); gap: 6px; }
@@ -1650,7 +1650,7 @@ class HacsHomeEnergyCard extends LitElement {
       .node-battery { top: 60%; left: 62%; }
       .statusbar { grid-template-columns: repeat(auto-fit, minmax(min(84px, 100%), 1fr)); gap: 5px; }
       .pill { gap: 6px; padding: 6px 8px; }
-      .pill ha-icon { width: 16px; height: 16px; }
+      .pill ha-icon { width: 16px; height: 16px; --mdc-icon-size: 16px; }
       .pill-label { display: none; }
       .pill-value { margin-top: 0; font-size: 12px; }
       .setup-hint { padding: 12px 14px; }
@@ -1670,7 +1670,7 @@ class HacsHomeEnergyCard extends LitElement {
       .node-battery { top: 54%; left: 58%; }
       .statusbar { grid-template-columns: repeat(auto-fit, minmax(min(100px, 100%), 1fr)); gap: 4px; }
       .pill { gap: 4px; padding: 4px 6px; }
-      .pill ha-icon { width: 13px; height: 13px; }
+      .pill ha-icon { width: 13px; height: 13px; --mdc-icon-size: 13px; }
       .pill-value { font-size: 11px; }
       .pill-progress { display: none; }
     }

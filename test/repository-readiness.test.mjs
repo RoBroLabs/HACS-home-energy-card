@@ -106,3 +106,13 @@ test("release package still contains bundled backgrounds beside the card module"
     assert.equal(exists(file), true, `${join(".", file)} should exist`);
   }
 });
+
+test("narrow glance card icons shrink the glyph with the icon box", () => {
+  const source = read("hacs-home-energy-card.js");
+  const rules = [...source.matchAll(/\.pill ha-icon \{ width: (\d+)px;([^}]*)\}/g)];
+
+  assert.equal(rules.length, 4);
+  for (const [rule, size, rest] of rules) {
+    assert.ok(rest.includes(`--mdc-icon-size: ${size}px;`), rule);
+  }
+});
