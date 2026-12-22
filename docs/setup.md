@@ -36,7 +36,7 @@ The editor is split into sections:
 | Setup | Grid power, home power, and the three system toggles. |
 | Solar, Battery, EV | Shown only when that system is on. Live sensors, capacity, daily totals, an extra node value, and detail panel extras. |
 | Grid and home energy | Daily import, export, and home totals for the glance cards and detail panels. |
-| Cost and tariff | Currency, cost today, budget, and live or fixed rates. |
+| Cost and tariff | Currency, cost today, export credit today, budget, and live or fixed rates. |
 | Bottom bar | Up to five glance cards. Custom entity cards get an entity and label field. |
 | Appearance | Node labels, sun entity, day or night lock, weather, and a fixed pixel size. |
 
@@ -114,10 +114,13 @@ tariffs:
 
 costs:
   today_entity: sensor.energy_cost_today
+  export_today_entity: sensor.energy_export_credit_today
   daily_budget: 5
 ```
 
-Rate sensors win over fixed rates when both are set, which suits time of use tariffs. The `cost_now` card multiplies the current grid power by the matching rate, and `tariff_now` shows the rates themselves. `costs.daily_budget` is optional and fills the `cost_today` progress bar.
+Rate sensors win over fixed rates when both are set, which suits time of use tariffs. The `cost_now` card multiplies the current grid power by the matching rate, and `tariff_now` shows the rates themselves. `costs.daily_budget` is optional and fills the `cost_today` progress bar. The bar is green below 50% of the budget, yellow from 50%, orange from 75%, and red from 90%.
+
+`costs.export_today_entity` is optional. It is a daily sensor of money earned from export, as a positive amount in the same currency, and is taken off the import cost. The result is negative when you have earned more than you spent. If either configured sensor is unavailable or not a number, the card shows `-`.
 
 ## Bottom Bar
 
@@ -134,7 +137,7 @@ bottom_bar:
 
 | Type | Shows | Needs |
 | --- | --- | --- |
-| `cost_today` | Spend so far today, with a budget bar | `costs.today_entity`, optional `costs.daily_budget` |
+| `cost_today` | Spend so far today, less any export credit, with a budget bar | `costs.today_entity`, optional `costs.export_today_entity` and `costs.daily_budget` |
 | `cost_now` | Import cost or export credit per hour | `entities.grid_power` and a tariff rate |
 | `tariff_now` | Current import rate, with the export rate as caption | a tariff rate |
 | `self_powered_today` | Share of home use not imported | `energy_today.home`, `energy_today.grid_import` |

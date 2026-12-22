@@ -213,6 +213,7 @@
         },
         costs: {
           today_entity: "sensor.energy_cost_today",
+          export_today_entity: "sensor.energy_export_credit_today",
           daily_budget: 5
         },
         bottom_bar: [
@@ -320,6 +321,7 @@
             "sensor.home_energy_today": sensor("15.9"),
             "sensor.energy_cost_today": sensor("2.85", { unit_of_measurement: "GBP" }),
             "sensor.battery_discharge_today": sensor("7.2", { unit_of_measurement: "kWh" }),
+            "sensor.energy_export_credit_today": sensor("0.32", { unit_of_measurement: "GBP" }),
             "sensor.outdoor_temperature": sensor("18.4", { unit_of_measurement: "°C" }),
             "weather.home": sensor("partlycloudy", { temperature: 18.4, temperature_unit: "°C" }),
             "sensor.inverter_temperature": sensor("41", { unit_of_measurement: "°C" }),

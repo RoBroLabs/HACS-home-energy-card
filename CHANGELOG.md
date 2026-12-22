@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Adds `costs.export_today_entity`. Export credit is taken off the import cost in the `cost_today` card, which can go below zero. Set it in YAML or in the editor's cost panel.
+- Colours the daily budget bar by how much is used: green, yellow from 50%, orange from 75%, red from 90%.
+
 ## 1.1.0
 
 Focus release: fewer options, a smoother first run, and glance cards that put the number first.

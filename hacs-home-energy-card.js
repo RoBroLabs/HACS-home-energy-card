@@ -163,6 +163,15 @@ function progressPercent(value, target) {
   return Math.max(0, Math.min(100, Math.round((parsed / parsedTarget) * 100)));
 }
 
+// Budget bar colour: green under half, then yellow, orange from 75% and red from 90%.
+function budgetColor(percent) {
+  if (percent === null) return null;
+  if (percent >= 90) return "#f44336";
+  if (percent >= 75) return "#ff9800";
+  if (percent >= 50) return "#ffeb3b";
+  return "#4caf50";
+}
+
 function sentenceCase(value) {
   const raw = String(value ?? "");
   return raw.charAt(0).toUpperCase() + raw.slice(1);
@@ -416,18 +425,30 @@ function energyTodayCard(kind, config, hass, { entityKey, fallbackGroup, fallbac
   };
 }
 
+// Import cost less export credit, to the penny. A sensor that is not configured counts
+// as nothing; a configured one with no number leaves the total unknown.
+function netCostToday(hass, importEntity, exportEntity) {
+  if (!exportEntity) return stateNumber(hass, importEntity);
+  const imported = importEntity ? stateNumber(hass, importEntity) : 0;
+  const exported = stateNumber(hass, exportEntity);
+  if (imported === null || exported === null) return null;
+  return Math.round((imported - exported) * 100) / 100;
+}
+
 function costTodayCard(config, hass) {
   const costs = config.costs || {};
-  const entity = costs.today_entity;
+  const entity = costs.today_entity || costs.export_today_entity;
   const currency = currencySymbol(config);
-  const value = stateNumber(hass, entity);
+  const value = netCostToday(hass, costs.today_entity, costs.export_today_entity);
   const budget = parseNumber(costs.daily_budget);
+  const progress = progressPercent(value, budget);
   return {
     kind: "cost_today",
     label: "Cost today",
     status: budget ? `of ${formatMoney(budget, currency)} budget` : "Today",
     value: formatMoney(value, currency),
-    progress: progressPercent(value, budget),
+    progress,
+    progressColor: budgetColor(progress),
     icon: ICONS.cost,
     color: COLORS.cost,
     detailKind: "grid",
@@ -1382,8 +1403,8 @@ class HacsHomeEnergyCard extends LitElement {
       width: var(--pill-progress, 0%);
       height: 100%;
       border-radius: inherit;
-      background: var(--pill-color, var(--energy-card-accent));
-      box-shadow: 0 0 12px color-mix(in srgb, var(--pill-color, #58d5ff), transparent 30%);
+      background: var(--pill-progress-color, var(--pill-color, var(--energy-card-accent)));
+      box-shadow: 0 0 12px color-mix(in srgb, var(--pill-progress-color, var(--pill-color, #58d5ff)), transparent 30%);
       transition: width .6s var(--energy-card-ease);
     }
 
@@ -1801,7 +1822,7 @@ class HacsHomeEnergyCard extends LitElement {
           <span class="pill-value">${card.value}</span>
           ${card.status ? html`<span class="pill-status">${card.status}</span>` : html``}
           ${hasProgress
-            ? html`<span class="pill-progress" title=${`${card.progress}%`}><span style=${`--pill-progress:${card.progress}%`}></span></span>`
+            ? html`<span class="pill-progress" title=${`${card.progress}%`}><span style=${`--pill-progress:${card.progress}%${card.progressColor ? `;--pill-progress-color:${card.progressColor}` : ""}`}></span></span>`
             : html``}
         </span>
       </button>
@@ -2014,7 +2035,8 @@ const EDITOR_FIELD_DEFS = [
 
   // Cost and tariff
   { name: "currency", label: "Currency symbol", path: ["tariffs", "currency"], selector: text },
-  { name: "cost_today_entity", label: "Cost today", helper: "A daily cost sensor.", path: ["costs", "today_entity"], selector: sensor },
+  { name: "cost_today_entity", label: "Cost today", helper: "A daily import cost sensor.", path: ["costs", "today_entity"], selector: sensor },
+  { name: "cost_export_today_entity", label: "Export credit today", helper: "Optional. A daily sensor of money earned, taken off cost today.", path: ["costs", "export_today_entity"], selector: sensor },
   { name: "cost_daily_budget", label: "Daily budget", helper: "Optional. Fills the cost today progress bar.", path: ["costs", "daily_budget"], selector: numberBox(0, 0.01) },
   { name: "import_rate_entity", label: "Import rate sensor", helper: "Per kWh. Best for time of use tariffs.", path: ["tariffs", "import_rate_entity"], selector: sensor },
   { name: "export_rate_entity", label: "Export rate sensor", helper: "Per kWh.", path: ["tariffs", "export_rate_entity"], selector: sensor },
@@ -2055,7 +2077,7 @@ const EDITOR_SECTIONS = [
   { key: "battery", title: "Battery", system: "battery", rows: [["battery_power", "battery_soc"], ["battery_capacity_kwh", "battery_capacity"], ["battery_charge_today", "battery_discharge_today"], "battery_node_extra", "battery_detail"] },
   { key: "ev", title: "EV", system: "ev", rows: [["ev_power", "ev_soc"], ["ev_charging_state", "ev_energy_today"], "ev_node_extra", "ev_detail"] },
   { key: "energy", title: "Grid and home energy", secondary: "Daily totals for the glance cards and detail panels.", rows: [["grid_import_today", "grid_export_today"], ["home_energy_today", "grid_energy_today"], ["grid_node_extra", "home_node_extra"], "grid_detail", "house_detail"] },
-  { key: "cost", title: "Cost and tariff", rows: [["currency", "cost_today_entity"], "cost_daily_budget", ["import_rate_entity", "export_rate_entity"], ["import_rate", "export_rate"]] },
+  { key: "cost", title: "Cost and tariff", rows: [["currency", "cost_daily_budget"], ["cost_today_entity", "cost_export_today_entity"], ["import_rate_entity", "export_rate_entity"], ["import_rate", "export_rate"]] },
   { key: "bottom_bar", title: "Bottom bar", secondary: "Up to five glance cards.", rows: ["show_bottom_bar"], bottomBar: true },
   { key: "appearance", title: "Appearance", rows: [["grid_label", "house_label"], ["solar_label", "battery_label"], "ev_label", ["sun", "time_of_day"], ["weather", "outdoor_temperature"], ["card_width", "card_height"]] },
 ];
