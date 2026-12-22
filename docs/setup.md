@@ -137,7 +137,7 @@ bottom_bar:
 
 | Type | Shows | Needs |
 | --- | --- | --- |
-| `cost_today` | Spend so far today, less any export credit, with a budget bar | `costs.today_entity`, optional `costs.export_today_entity` and `costs.daily_budget` |
+| `cost_today` | Spend so far today, less any export credit, with a budget bar | `costs.today_entity` or `costs.export_today_entity` (or both), optional `costs.daily_budget` |
 | `cost_now` | Import cost or export credit per hour | `entities.grid_power` and a tariff rate |
 | `tariff_now` | Current import rate, with the export rate as caption | a tariff rate |
 | `self_powered_today` | Share of home use not imported | `energy_today.home`, `energy_today.grid_import` |

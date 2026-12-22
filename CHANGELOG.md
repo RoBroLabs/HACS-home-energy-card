@@ -1,10 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- Adds `costs.export_today_entity`. Export credit is taken off the import cost in the `cost_today` card, which can go below zero. Set it in YAML or in the editor's cost panel.
-- Colours the daily budget bar by how much is used: green, yellow from 50%, orange from 75%, red from 90%.
-
 ## 1.1.0
 
 Focus release: fewer options, a smoother first run, and glance cards that put the number first.
@@ -29,6 +24,8 @@ Focus release: fewer options, a smoother first run, and glance cards that put th
 - Logs the card version to the browser console on load, so support reports can name the installed release.
 - Trims the README to install, preview, quick start, and links; the full option reference lives in the setup guide.
 - Drops `time_of_day` from the stub config so a card added from the picker follows the sun instead of being locked to day.
+- Adds `costs.export_today_entity`. Export credit is taken off the import cost in the `cost_today` card, which can go below zero. Set it in YAML or in the editor's cost panel.
+- Colours the daily budget bar by how much is used: green, yellow from 50%, orange from 75%, red from 90%.
 
 
 ## 1.0.11
