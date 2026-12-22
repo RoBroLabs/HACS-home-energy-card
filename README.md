@@ -38,7 +38,7 @@ The card and its background images install together. Only two sensors are requir
 
 - **Adapts to your home.** Switch solar, battery, and EV on or off and the card picks a matching scene for that combination, day and night, following `sun.sun`.
 - **Shows direction, not just numbers.** Each node reads importing or exporting, producing, charging or discharging, and glows softly while power flows.
-- **Energy glance cards.** Up to five along the bottom: cost today with a budget bar, grid cost now, current tariff, self powered share, grid import and export, home, solar, EV, and battery daily totals, battery reserve, sunrise or sunset, weather, or any entity.
+- **Energy glance cards.** Up to five along the bottom: cost today (less any export credit) with a budget bar, grid cost now, current tariff, self powered share, grid import and export, home, solar, EV, and battery daily totals, battery reserve, sunrise or sunset, weather, or any entity.
 - **Detail panels.** Tap a node or card for the core values plus any extra sensors you add. Locks, switches, and buttons become controls.
 - **A sectioned editor.** Every option is in the visual editor, grouped by system. YAML only for helpers and custom labels.
 

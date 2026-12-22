@@ -41,6 +41,7 @@ tariffs:
 
 costs:
   today_entity: sensor.energy_cost_today
+  export_today_entity: sensor.energy_export_credit_today
   daily_budget: 5
 
 # Bottom glance cards, up to five.
