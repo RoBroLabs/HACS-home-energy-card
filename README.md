@@ -110,3 +110,5 @@ npm run check   # syntax check and unit tests
 ```
 
 `dist/` is what HACS serves and what `demo/index.html` loads, so commit it with each change. Releases are created by pushing a `v*` tag that matches `package.json`; see [the release checklist](.github/release-checklist.md).
+
+<!-- Identity test 26 December 2026: throwaway line, not to be merged. -->
